@@ -8,6 +8,7 @@ import { players, playersByName, playersByFideId } from "./models/dataplayers.js
 import { isRegistered } from "./utils/typeguards.js";
 import { LogMeal } from "./decorators/logaddition.js";
 import {CulturalEvent} from "./services/culturalevent.js";
+import { culturalParticipants } from "./models/dataparticipants.js";
 
 
 
@@ -24,7 +25,7 @@ const aTournament = new Tournament("A Tournament", new A_Tournament_Player(), ne
 const bTournament = new Tournament("B Tournament", new B_Tournament_Player(), new Date("2026-04-23"), new Date("2026-04-30"), "Novotel Hotel, Budapest, III. em. díszterem");
 const training1 = new Training("Tactical Training", new Date("2026-04-27"), "10:00", "József, Pintér GM", "Wondrous Secrets of Chess Tactics", 60, "Novotel Hotel, Budapest, II. em. auditórium"); // 27-e egy szünnap a versenyen, ekkor sakkedzéseken, előadások és sakkszimultánon van lehetőség részt venni a regisztrált játékosoknak 
 const simul1 = new Simul("Szimultán 100 játékossal", new Date("2026-04-27"), "15:00", "Judit, Polgár GM", 100, "Novotel Hotel, Budapest, fszt. Étterem ");
-const culturalEvent1 = new CulturalEvent("Concert - My favourite Opera Arias", new Date("2026-04-28"), "18:00", "Concert", "Mr. GM Lajos, Portisch", "Novotel Hotel, Budapest, I. em. díszterem");
+const culturalEvent1 = new CulturalEvent("Concert - My favourite Opera Arias", new Date("2026-04-28"), "18:00", 100, "Concert", "Mr. GM Lajos, Portisch", "Novotel Hotel, Budapest, I. em. díszterem");
 
 // Versenyek hozzáadása a fesztiválhoz (mint event-ek)
 chessFestival.addEvent(normTournament);
@@ -47,7 +48,10 @@ players.forEach(player => {
     chessFestival.tournaments.addPlayer(player);
 });
 
-
+// Kulturális esemény résztvevők hozzáadása
+culturalParticipants.forEach(participant => {
+    culturalEvent1.addParticipant(participant);
+});
 
 
 
@@ -137,6 +141,12 @@ const playersWithMeal = players.filter(p => p.requestedMeal);
 console.log(`Összesen ${playersWithMeal.length} játékos kért étkezést:`);
 playersWithMeal.forEach(p => console.log(`  - ${p.name}`));
 
+// Tesztelés: kulturális esemény (koncert) résztvevői
+
+console.log("\n - KULTURÁLIS ESEMÉNY RÉSZTVEVŐI - ");
+culturalEvent1.listofParticipants().forEach(participant => {
+    console.log(`  - ${participant.name} (${participant.email || "N/A"})`);
+});
 
 /* //import { Fiction, NonFiction } from "./models/category";
 //import { Library } from "./services/libary";
